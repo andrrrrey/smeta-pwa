@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Смета AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo"><span class="logo-badge">СМЕТА</span> AI Калькулятор</div>
+      <button id="btn-reset" class="btn-secondary hidden">← Новый расчёт</button>
+    </div>
+  </header>
+
+  <!-- INPUT -->
+  <main id="view-input">
+    <div class="container">
+
+      <div class="field">
+        <label>Описание задания <span class="required">*</span></label>
+        <textarea id="comment" placeholder="Напр: закрыть открытую террасу на крыше — передняя стена, крыша, окно. Стены кирпичные."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Фотографии объекта <span id="photo-count" class="badge hidden"></span></label>
+        <div class="dropzone" id="drop-photos" onclick="document.getElementById('input-photos').click()">
+          <input type="file" id="input-photos" accept="image/*" multiple hidden>
+          <div id="drop-photos-placeholder">
+            <div class="drop-icon">📷</div>
+            <div class="drop-text">Перетащите фото или кликните — до 8 штук</div>
+          </div>
+          <div id="photo-grid" class="photo-grid hidden"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Чертёж PDF <span class="muted">(AutoCAD)</span></label>
+        <div class="dropzone dropzone-sm" id="drop-pdf" onclick="document.getElementById('input-pdf').click()">
+          <input type="file" id="input-pdf" accept=".pdf" hidden>
+          <span id="pdf-label" class="drop-text">📄 Перетащите PDF или кликните</span>
+        </div>
+      </div>
+
+      <div id="error-box" class="error-box hidden"></div>
+
+      <button id="btn-analyze" class="btn-primary">Рассчитать смету →</button>
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <span>Claude анализирует материалы...</span>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- RESULT -->
+  <main id="view-result" class="hidden">
+    <div class="container wide">
+
+      <div id="stats-row" class="stats-row"></div>
+      <div id="result-table"></div>
+
+      <div class="result-footer">
+        <div>
+          <div class="total-label">Итого ориентировочно</div>
+          <div id="total-sum" class="total-sum"></div>
+          <div class="total-note">* позиции без количества не учтены</div>
+        </div>
+        <button id="btn-export" class="btn-primary">↓ Скачать XLS</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
